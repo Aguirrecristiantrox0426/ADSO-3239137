@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
+use App\Models\Advisor;
 use App\Models\Rental;
 use App\Models\Tool;
 use Illuminate\Http\JsonResponse;
@@ -55,7 +56,9 @@ class DashboardController extends Controller
                 'available_tools' => $availableTools,
                 'pending_return_units' => (int) $pendingUnits,
                 'active_rentals' => (clone $activeRentals)->count(),
+                'completed_rentals' => Rental::where('status', 'completed')->count(),
                 'registered_customers' => Customer::count(),
+                'registered_advisors' => Advisor::count(),
             ],
             'inventory' => [
                 'total' => $totalTools,

@@ -9,7 +9,8 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
 
 FROM php:8.3-cli-alpine
 
-RUN docker-php-ext-install pdo_mysql
+RUN apk add --no-cache icu-dev \
+    && docker-php-ext-install pdo_mysql intl
 
 WORKDIR /var/www/html
 

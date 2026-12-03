@@ -7,6 +7,7 @@ use App\Models\Rental;
 use App\Models\RentalReturn;
 use App\Models\ReturnDetail;
 use App\Models\Tool;
+use App\Models\Advisor;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
