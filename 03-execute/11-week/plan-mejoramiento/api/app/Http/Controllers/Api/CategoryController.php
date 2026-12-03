@@ -57,6 +57,17 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): JsonResponse
     {
+        if ($category->tools()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se puede desactivar una categoría asociada a herramientas activas.',
+                'data' => null,
+                'errors' => [
+                    'category' => ['Reasigne o desactive las herramientas antes de desactivar la categoría.'],
+                ],
+            ], 409);
+        }
+
         $category->delete();
 
         return response()->json([

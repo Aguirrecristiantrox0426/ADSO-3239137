@@ -8,6 +8,7 @@ import Customers from './pages/Customers/Customers'
 import Advisors from './pages/Advisors/Advisors'
 import Rentals from './pages/Rentals/Rentals'
 import Returns from './pages/Returns/Returns'
+import Users from './pages/Users/Users'
 import Login from './pages/Login'
 
 import { useAuth } from './context/AuthContext'
@@ -22,6 +23,7 @@ const navigation = [
     icon: '▦',
     adminOnly: true,
   },
+  { id: 'users', label: 'Usuarios', icon: '◉', adminOnly: true },
   { id: 'customers', label: 'Clientes', icon: '♙' },
   { id: 'advisors', label: 'Asesores', icon: '♧' },
   { id: 'rentals', label: 'Alquileres', icon: '▤' },
@@ -46,7 +48,7 @@ function App() {
 
   // Evita que un usuario sin permisos permanezca en Categorías.
   useEffect(() => {
-    if (user && !isAdministrator && activePage === 'categories') {
+    if (user && !isAdministrator && ['categories', 'users'].includes(activePage)) {
       setActivePage('dashboard')
     }
   }, [user, isAdministrator, activePage])
@@ -560,6 +562,8 @@ function App() {
             <Tools />
           ) : activePage === 'categories' && isAdministrator ? (
             <Categories />
+          ) : activePage === 'users' && isAdministrator ? (
+            <Users />
           ) : activePage === 'customers' ? (
             <Customers />
           ) : activePage === 'advisors' ? (

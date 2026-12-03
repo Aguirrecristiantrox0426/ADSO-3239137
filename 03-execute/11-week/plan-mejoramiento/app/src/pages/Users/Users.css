@@ -1,0 +1,19 @@
+.users-page { display: grid; gap: 1.25rem; }
+.users-heading, .users-toolbar, .users-modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.users-heading span, .users-modal > div:first-child > span { color: #476c2d; font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
+.users-heading h1, .users-heading p { margin: .25rem 0; }
+.users-primary { background: #315f19; border: 0; border-radius: .45rem; color: #fff; cursor: pointer; font-weight: 700; padding: .7rem 1rem; }
+.users-toolbar { background: #fff; border: 1px solid #dbe2d4; border-radius: .6rem; padding: .75rem; }
+.users-toolbar input { border: 1px solid #cbd5c5; border-radius: .35rem; max-width: 22rem; padding: .6rem; width: 100%; }
+.users-table-wrapper { background: #fff; border: 1px solid #dbe2d4; border-radius: .6rem; overflow-x: auto; }
+.users-table-wrapper table { border-collapse: collapse; width: 100%; }
+.users-table-wrapper th, .users-table-wrapper td { border-bottom: 1px solid #edf0ea; padding: .85rem; text-align: left; }
+.users-table-wrapper th { color: #52614c; font-size: .75rem; letter-spacing: .05em; }
+.users-table-wrapper small { display: block; color: #6b7467; margin-top: .2rem; }
+.users-table-wrapper button { background: transparent; border: 1px solid #b9c6b1; border-radius: .35rem; cursor: pointer; margin-right: .4rem; padding: .4rem .55rem; }
+.users-active, .users-inactive { border-radius: 1rem; display: inline-block; font-size: .8rem; font-weight: 700; padding: .25rem .55rem; }
+.users-active { background: #e5f5dc; color: #2c6a17; }.users-inactive { background: #fce7e7; color: #9b2626; }.users-danger { color: #9b2626; }
+.users-notice, .users-error { border-radius: .45rem; padding: .75rem 1rem; }.users-notice { background: #e5f5dc; color: #285f17; }.users-error { background: #fce7e7; color: #8a2020; }
+.users-modal-backdrop { align-items: center; background: rgb(15 25 12 / 55%); display: flex; inset: 0; justify-content: center; padding: 1rem; position: fixed; z-index: 20; }
+.users-modal { background: #fff; border-radius: .7rem; display: grid; gap: .9rem; max-width: 32rem; padding: 1.5rem; width: 100%; }.users-modal h2 { margin: .25rem 0 0; }.users-modal label { display: grid; font-weight: 700; gap: .35rem; }.users-modal input, .users-modal select { border: 1px solid #cbd5c5; border-radius: .35rem; padding: .65rem; }.users-modal label small { color: #65705f; font-weight: 400; }
+@media (max-width: 640px) { .users-heading, .users-toolbar { align-items: stretch; flex-direction: column; }.users-primary { width: 100%; } }

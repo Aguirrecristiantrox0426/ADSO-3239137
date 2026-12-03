@@ -36,4 +36,11 @@ class AuthenticationAuthorizationApiTest extends TestCase
     {
         $this->getJson('/api/v1/tools')->assertUnauthorized();
     }
+
+    public function test_protected_endpoint_returns_json_without_accept_header(): void
+    {
+        $this->get('/api/v1/tools')
+            ->assertUnauthorized()
+            ->assertJsonStructure(['message']);
+    }
 }
