@@ -2,7 +2,7 @@
 
 **Project:** RENT-TOOLS
 **Version:** 1.2.0
-**Status:** Draft
+**Status:** Implemented and locally verified
 **Total tasks:** 23
 
 ## 1. Purpose
