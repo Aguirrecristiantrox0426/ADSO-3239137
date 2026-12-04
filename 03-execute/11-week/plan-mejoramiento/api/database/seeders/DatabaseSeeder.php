@@ -16,10 +16,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Cuentas de demostración. En otros entornos, configure estas variables.
-        // updateOrCreate también actualiza las cuentas que ya existían en un
-        // volumen MySQL persistente. firstOrCreate dejaba intacta una contraseña
-        // anterior y provocaba que las credenciales de demostración no funcionaran.
+        // Demo accounts. Configure these variables for other environments.
+        // updateOrCreate also refreshes accounts that already exist in a
+        // persistent MySQL volume. firstOrCreate would keep a previous password
+        // and could leave demo credentials out of sync.
         $admin = User::updateOrCreate(
             ['email' => env('DEMO_ADMIN_EMAIL', 'admin@renttools.test')],
             [
@@ -84,7 +84,7 @@ class DatabaseSeeder extends Seeder
             Customer::firstOrCreate(['identification_number' => $customer['identification_number']], $customer);
         }
 
-        // Un alquiler inicial permite demostrar el dashboard y el flujo de devoluciones.
+        // An initial rental demonstrates the dashboard and return workflow.
         $customer = Customer::where('identification_number', '1000000001')->first();
         $tool = Tool::where('name', 'Taladro percutor')->first();
         $rental = Rental::firstOrCreate(

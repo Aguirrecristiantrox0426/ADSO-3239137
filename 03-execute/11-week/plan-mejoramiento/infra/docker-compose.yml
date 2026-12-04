@@ -34,7 +34,7 @@ services:
       DEMO_ADVISOR_PASSWORD: ${DEMO_ADVISOR_PASSWORD:-Asesor123!}
     depends_on:
       database: { condition: service_healthy }
-    command: sh -c "php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=8000"
+    command: sh -c "php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=8000 --no-reload"
     networks: [rent-tools]
   app:
     build: { context: ../app, dockerfile: ../infra/app.Dockerfile }

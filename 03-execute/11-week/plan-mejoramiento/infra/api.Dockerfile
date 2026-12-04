@@ -18,8 +18,8 @@ COPY --from=dependencies /app/vendor ./vendor
 
 COPY . .
 
-# Eliminar manifiestos de paquetes antiguos copiados desde el equipo local.
-# Se regeneran con las dependencias realmente instaladas en esta imagen (--no-dev).
+# Remove stale package manifests copied from the local workspace.
+# Regenerate them using the dependencies installed in this image (--no-dev).
 RUN rm -f bootstrap/cache/*.php \
     && php artisan package:discover --ansi
 

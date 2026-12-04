@@ -212,7 +212,7 @@ class ReturnApiTest extends TestCase
         [$customer, $advisor, $tool, $rental, $detail] =
         $this->createRentalForReturn();
 
-        // Simula una inconsistencia previa en el inventario.
+        // Simulate a pre-existing inventory inconsistency.
         $tool->available_quantity = 9;
          $tool->save();
 
@@ -241,7 +241,7 @@ public function test_can_return_a_soft_deleted_tool(): void
     [$customer, $advisor, $tool, $rental, $detail] =
         $this->createRentalForReturn();
 
-    // Elimina la herramienta lógicamente antes de devolverla.
+    // Soft delete the tool before returning it.
     $tool->delete();
 
     $this->postJson('/api/v1/returns', [

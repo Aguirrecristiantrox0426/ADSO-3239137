@@ -19,11 +19,9 @@
 El frontend Docker usa `/api/v1` en el mismo origen y Nginx reenvía `/api/` al servicio Laravel. Así, el navegador no realiza llamadas entre puertos y no depende de CORS. En desarrollo con Vite, el proxy de `app/vite.config.js` reenvía `/api` a `http://localhost:8000`; puede cambiar el destino con `API_PROXY_TARGET`.
 
 ## Cuentas iniciales
-El contenedor ejecuta migraciones y un seeder idempotente al iniciar. Por defecto crea:
-- Administrador: `admin@renttools.test` / `Admin123!`
-- Asesor: `asesor@renttools.test` / `Asesor123!`
+El contenedor ejecuta migraciones y un seeder idempotente al iniciar. Las cuentas de demostración se definen únicamente en el archivo local `.env` mediante `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD`, `DEMO_ADVISOR_EMAIL` y `DEMO_ADVISOR_PASSWORD`.
 
-Las credenciales se configuran con `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD`, `DEMO_ADVISOR_EMAIL` y `DEMO_ADVISOR_PASSWORD` en `.env`. Cambie las contraseñas antes de publicar o desplegar fuera del entorno de demostración.
+No incluya contraseñas reales en el repositorio. Antes de compartir o desplegar el entorno, defina valores propios en `.env` y conserve ese archivo fuera de Git.
 
 ## Datos y persistencia
 El seeder agrega categorías, herramientas, clientes, usuarios y un alquiler de demostración sin duplicarlos en ejecuciones posteriores. Los registros se almacenan en MySQL. El volumen `rent-tools-data` conserva la información.

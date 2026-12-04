@@ -4,7 +4,7 @@
 **Project:** RENT-TOOLS  
 **Document:** Data Model  
 **Version:** 1.1.1  
-**Status:** Draft  
+**Status:** Implemented and locally verified
 **Domain:** Construction Equipment Rental Management
 
 ## 1. Introduction
@@ -61,7 +61,6 @@ Only Administrators and Advisors have authenticated user accounts.
 | Attribute | Logical Type | Constraints |
 |---|---|---|
 | id | Integer | Primary key |
-| category_id | Integer | Required foreign key to categories.id |
 | name | String | Required |
 | email | String | Required, unique |
 | password | String | Required, securely hashed |

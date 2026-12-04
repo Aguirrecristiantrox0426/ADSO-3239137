@@ -44,7 +44,7 @@ async function request(path, options = {}, token) {
 }
 
 async function main() {
-  // 1. Autenticación
+  // 1. Authenticate.
   const login = await request('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
@@ -58,7 +58,7 @@ async function main() {
 
   console.log('Administrador autenticado correctamente.');
 
-  // 2. Crear categorías faltantes
+  // 2. Create missing categories.
   const categoryData = [
     {
       name: 'Herramientas eléctricas',
@@ -104,7 +104,7 @@ async function main() {
     categories.map(category => [category.name, category.id])
   );
 
-  // 3. Crear herramientas faltantes
+  // 3. Create missing tools.
   const toolData = [
     {
       name: 'Rotomartillo SDS',
@@ -156,7 +156,7 @@ async function main() {
     console.log(`Herramienta creada: ${tool.name}`);
   }
 
-  // 4. Crear clientes faltantes
+  // 4. Create missing customers.
   const customerData = [
     {
       full_name: 'Andrés Felipe Gómez',
