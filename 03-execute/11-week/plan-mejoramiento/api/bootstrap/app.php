@@ -15,9 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Las rutas de la API no tienen una pantalla de inicio de sesión. Si
-        // falta la autenticación, deben devolver un 401 JSON, no redirigir a
-        // una ruta web inexistente.
+        // API routes do not have a login screen. Missing authentication must
+        // return a JSON 401 response instead of redirecting to a missing web route.
         $middleware->redirectGuestsTo(
             fn (Request $request) => $request->is('api/*') ? null : '/login',
         );

@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 class ToolController extends Controller
 {
     /**
-     * Listar herramientas activas.
+     * List active tools.
      */
     public function index(): JsonResponse
     {
@@ -35,7 +35,7 @@ class ToolController extends Controller
     }
 
     /**
-     * Consultar una herramienta por ID.
+     * Retrieve a tool by ID.
      */
     public function show(int $id): JsonResponse
     {
@@ -61,7 +61,7 @@ class ToolController extends Controller
     }
 
     /**
-     * Registrar una herramienta.
+     * Register a tool.
      */
     public function store(Request $request): JsonResponse
     {
@@ -94,7 +94,7 @@ class ToolController extends Controller
     }
 
     /**
-     * Actualizar una herramienta.
+     * Update a tool.
      */
     public function update(Request $request, int $id): JsonResponse
     {
@@ -164,7 +164,7 @@ class ToolController extends Controller
     }
 
     /**
-     * Eliminar lógicamente una herramienta.
+     * Soft delete a tool.
      */
     public function destroy(int $id): JsonResponse
     {
@@ -203,7 +203,7 @@ class ToolController extends Controller
     }
 
     /**
-     * Consultar disponibilidad de todas las herramientas.
+     * Retrieve availability for all tools.
      */
     public function availability(): JsonResponse
     {
@@ -234,7 +234,7 @@ class ToolController extends Controller
     }
 
     /**
-     * Consultar disponibilidad de una herramienta.
+     * Retrieve availability for a tool.
      */
     public function showAvailability(int $id): JsonResponse
     {
