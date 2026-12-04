@@ -399,10 +399,10 @@ function Tools() {
                   const status = getToolStatus(tool)
                   const statusClass =
                     status === 'Disponible'
-                      ? 'disponible'
+                      ? 'available'
                       : status === 'Agotada'
-                        ? 'agotada'
-                        : 'parcialmente-disponible'
+                        ? 'unavailable'
+                        : 'partially-available'
 
                   return (
                     <tr key={tool.id}>

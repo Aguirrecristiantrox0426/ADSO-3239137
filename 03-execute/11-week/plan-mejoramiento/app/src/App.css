@@ -893,14 +893,14 @@ td {
   padding-top: 16px;
 }
 
-/* Ajustes para pantallas medianas */
+/* Medium viewport adjustments */
 @media (max-width: 1100px) {
   .page-content {
     padding: 20px;
   }
 }
 
-/* Ajustes para dispositivos móviles */
+/* Mobile viewport adjustments */
 @media (max-width: 760px) {
   .sidebar {
     width: 100%;

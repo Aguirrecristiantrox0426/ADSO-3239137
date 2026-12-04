@@ -46,14 +46,14 @@ function App() {
     (item) => !item.adminOnly || isAdministrator,
   )
 
-  // Evita que un usuario sin permisos permanezca en Categorías.
+  // Prevent unauthorized users from remaining in administrator-only modules.
   useEffect(() => {
     if (user && !isAdministrator && ['categories', 'users'].includes(activePage)) {
       setActivePage('dashboard')
     }
   }, [user, isAdministrator, activePage])
 
-  // Carga la información real del dashboard.
+  // Load live dashboard information.
   useEffect(() => {
     if (!user) {
       setDashboard(null)
